@@ -7,7 +7,7 @@ import okhttp3.*;
 
 public class TestGenerator {
     //does not let me push with the key
-    private static final String API_KEY = "private static final String API_KEY = "API_KEY_REMOVED_FOR_SECURITY";
+    private static final String API_KEY = System.getProperty("openai.api.key", "");
     private static final String URL = "https://api.openai.com/v1/chat/completions";
     private final OkHttpClient client = new OkHttpClient.Builder()
     .callTimeout(60, java.util.concurrent.TimeUnit.SECONDS).build();
