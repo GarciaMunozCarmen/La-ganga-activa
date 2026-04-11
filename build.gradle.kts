@@ -16,9 +16,9 @@ version = providers.gradleProperty("pluginVersion").get()
 
 /// Set the JVM language level used to build the project.
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
 }
-
+//This part new
 sourceSets {
     main {
         java.srcDirs("src/main/java")
@@ -39,8 +39,11 @@ repositories {
 dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
+    //This is new added
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
+    implementation("org.postgresql:postgresql:42.7.3")
+
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {

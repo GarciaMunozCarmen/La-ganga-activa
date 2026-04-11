@@ -1,15 +1,26 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.garciamunozcarmen.lagangaactiva</id>
-    <name>La-ganga-activa</name>
-    <vendor>garciamunozcarmen</vendor>
+    <id>com.lagangaactiva.testGenerate</id>
+    <name>Integration Test Generator</name>
+    <version>1.0.0</version>
+    <vendor>testGenerate</vendor>
+    <description>Generates working Spring Boot integration tests from REST controllers using AI.</description>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>com.intellij.modules.java</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.garciamunozcarmen.lagangaactiva.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.garciamunozcarmen.lagangaactiva.startup.MyProjectActivity" />
+        <notificationGroup
+                id="Integration Test Generator"
+                displayType="BALLOON"/>
     </extensions>
+
+    <actions>
+        <action
+                id="GenerateIntegrationTest"
+                class="com.lagangaactiva.testGenerate.GenerateTestAction"
+                text="Generate Integration Test"
+                description="Generate a @SpringBootTest for this REST controller">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
