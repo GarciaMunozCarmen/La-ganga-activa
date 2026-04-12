@@ -139,10 +139,13 @@ kover {
 }
 
 tasks {
+    runIde {
+        jvmArgs("-Xmx2048m")
+        systemProperty("openai.api.key", System.getenv("API_KEY"))
+    }
     wrapper {
         gradleVersion = providers.gradleProperty("gradleVersion").get()
     }
-
     publishPlugin {
         dependsOn(patchChangelog)
     }
