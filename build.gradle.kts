@@ -40,7 +40,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
     //This is new added
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.3.2")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
     implementation("org.postgresql:postgresql:42.7.3")
 
